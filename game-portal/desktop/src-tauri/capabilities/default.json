@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "TrishTEAM Game — chỉ quyền cơ bản; trang game trên mạng không gọi được lệnh của máy",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

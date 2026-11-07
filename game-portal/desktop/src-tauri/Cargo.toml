@@ -1,0 +1,30 @@
+[package]
+name = "trishteam-game"
+version = "1.0.0"
+description = "TrishTEAM Game — app máy tính mở kho game game.trishteam.io.vn"
+authors = ["TrishTEAM <hosytri77@gmail.com>"]
+edition = "2021"
+rust-version = "1.77"
+
+[[bin]]
+name = "trishteam-game"
+path = "src/main.rs"
+
+[lib]
+name = "trishteam_game_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+path = "src/lib.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

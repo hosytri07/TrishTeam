@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TrishTEAM Game",
+  "version": "1.0.0",
+  "identifier": "vn.trishteam.game",
+  "build": {
+    "frontendDist": "../splash"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "TrishTEAM",
+    "shortDescription": "Kho game TrishTEAM",
+    "longDescription": "TrishTEAM Game — mở kho game game.trishteam.io.vn trong cửa sổ riêng.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "windows": {
+      "nsis": { "installerIcon": "icons/icon.ico", "installMode": "currentUser", "languages": ["Vietnamese", "English"], "displayLanguageSelector": false }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "trishteam-game-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TrishTEAM Game — app máy tính mở kho game game.trishteam.io.vn",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

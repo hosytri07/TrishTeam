@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120d09">
+<title>TrishTEAM Game</title>
+<meta name="description" content="Kho game của TrishTEAM trong hệ sinh thái S-RETC. Chơi trên máy tính và điện thoại bằng tài khoản S-RETC.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Charm:wght@700&display=swap">
+<style>
+:root{--bg:#120d09;--bg2:#1c140e;--card:#221810;--line:#4a3520;--gold:#d9a441;--gold2:#f3d38a;--ink:#efe3c8;--muted:#b7a684;--red:#a8261c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 15px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+body{background:radial-gradient(1200px 600px at 70% -10%,rgba(168,38,28,.28),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(217,164,65,.12),transparent 60%),var(--bg);min-height:100vh}
+a{color:var(--gold2)}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+header img{width:52px;height:52px;border-radius:14px;border:1px solid var(--line)}
+header h1{margin:0;font:700 clamp(28px,5vw,40px)/1.05 'Charm',Georgia,serif;color:var(--gold2);letter-spacing:.3px}
+header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#2a1b12,#170f0a);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.art{position:relative;min-height:300px;background:#0e0906;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#170f0a)}
+.info{padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px}
+.genre{font:600 12px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.info h2{margin:0;font:700 clamp(30px,4.6vw,44px)/1.05 'Charm',Georgia,serif;color:var(--gold2)}
+.info p{margin:0;color:var(--ink);opacity:.9}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(0,0,0,.25)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 16px/1 'Be Vietnam Pro',sans-serif;padding:13px 22px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,#c0392b,#7a1c16);color:#fff3dc;cursor:pointer;box-shadow:0 6px 18px rgba(168,38,28,.35)}
+.btn:hover{filter:brightness(1.1)}
+.btn.g{background:linear-gradient(180deg,#3a2417,#24170f);border-color:#8a6a2c;color:var(--ink);box-shadow:none;font-weight:600;font-size:14px;padding:11px 16px}
+h3{margin:34px 0 12px;font:700 22px/1.2 'Charm',Georgia,serif;color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:inherit}
+.card img,.card .ph{width:60px;height:60px;border-radius:12px;flex:none;border:1px solid var(--line)}
+.card .ph{display:grid;place-items:center;font-size:26px;background:repeating-linear-gradient(45deg,#21180f 0 8px,#1a120b 8px 16px);color:var(--muted)}
+.card b{display:block;font-size:16px;color:var(--gold2)}
+.card small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px}
+.card.soon{opacity:.7}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.gcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--ac)}
+.gimg{position:relative;aspect-ratio:16/9;background:#0e0906;overflow:hidden}
+.gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gimg .gic{position:absolute;left:12px;bottom:-1px;width:58px;height:58px;border-radius:14px;border:3px solid var(--card);transform:translateY(30%)}
+.gtx{padding:22px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gtx b{font:700 24px/1.1 'Charm',Georgia,serif;color:var(--gold2)}
+.gtx small{color:var(--ink);opacity:.85;font-size:13.5px;line-height:1.5}
+.gtx .btn.sm2{align-self:flex-start;margin-top:auto;font-size:14px;padding:9px 16px;background:linear-gradient(180deg,var(--ac),#5a2a12);border-color:var(--ac);box-shadow:none}
+.pill{display:inline-block;margin-top:6px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(122,138,176,.18);color:#c8d0e8}
+.pill.live{background:rgba(157,255,138,.12);color:#b8f0a0}
+.note{margin-top:30px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13.5px}
+footer{margin-top:28px;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--muted)}
+#how{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(8,5,3,.72);padding:16px}
+#how[hidden]{display:none}
+#how .box{width:min(400px,100%);background:linear-gradient(180deg,#2e1d13,#18100a);border:1px solid #8a6a2c;border-radius:14px;padding:18px;display:grid;gap:10px}
+#how h4{margin:0;font:700 22px 'Charm',Georgia,serif;color:var(--gold2)}
+#how ol{margin:0;padding-left:20px;display:grid;gap:6px}
+@media (max-width:760px){.feat{grid-template-columns:1fr}.art{min-height:200px}.art::after{background:linear-gradient(180deg,transparent 50%,#170f0a)}.info{padding:18px}}
+@media (prefers-reduced-motion:no-preference){.feat{animation:rise .5s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icon-192.png" alt=""><div><h1>TrishTEAM Game</h1><p>Kho game trong hệ sinh thái S-RETC · chơi trên máy tính và điện thoại bằng tài khoản S-RETC</p></div></header>
+  <main id="app"><p style="color:var(--muted)">Đang tải danh sách game…</p></main>
+  <div class="note">Mỗi game có nút <b>Cài lên máy</b> ở màn hình đầu: cài xong game mở toàn màn hình như một ứng dụng. Đăng nhập một lần bằng tài khoản S-RETC là chơi được ở mọi máy.</div>
+  <footer><span>© TrishTEAM</span><a href="https://trishteam.io.vn/miniapp/" target="_blank" rel="noopener">S-RETC MiniApp (đăng ký tài khoản)</a></footer>
+</div>
+<div id="how" hidden><div class="box"><h4>Cài game lên máy</h4><ol id="howl"></ol><button type="button" class="btn g" id="howx">Đã hiểu</button></div></div>
+<script>
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+function render(list) {
+  const live = list.filter(g => g.status === 'live'), [f] = live, rest = list.filter(g => g !== f);
+  let h = '';
+  if (f) h += `<section class="feat"><div class="art"><img src="${esc(f.cover || f.icon)}" alt="Cảnh trong game ${esc(f.name)}"></div><div class="info"><div class="genre">${esc(f.genre)}</div><h2>${esc(f.name)}</h2><p>${esc(f.desc)}</p><div class="tags">${(f.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div><div class="acts"><a class="btn" href="${esc(f.url)}">▶ Chơi ngay</a><button type="button" class="btn g" data-how>📲 Cách cài lên máy</button></div></div></section>`;
+  if (rest.length) h += `<h3>Tất cả game</h3><div class="ggrid">${rest.map(g => g.status === 'live'
+    ? `<a class="gcard" href="${esc(g.url)}" style="--ac:${esc(g.accent || '#d9a441')}"><div class="gimg"><img src="${esc(g.cover || g.icon)}" alt="" loading="lazy"><img class="gic" src="${esc(g.icon)}" alt=""></div><div class="gtx"><span class="genre">${esc(g.genre)}</span><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div><span class="btn sm2">▶ Chơi ngay</span></div></a>`
+    : `<div class="card soon"><div class="ph">🎮</div><div><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><span class="pill">Sắp ra mắt</span></div></div>`).join('')}</div>`;
+  document.getElementById('app').innerHTML = h;
+  document.querySelectorAll('[data-how]').forEach(b => b.onclick = how);
+}
+function how() {
+  const ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), app = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\//i.test(ua), touch = matchMedia('(pointer:coarse)').matches;
+  const s = app ? ['Đang mở trong Zalo/Facebook: bấm ⋯ rồi chọn "Mở bằng trình duyệt".', 'Mở game, bấm nút "Cài lên máy" ở màn hình đầu.']
+    : ios ? ['Mở game bằng Safari.', 'Bấm nút Chia sẻ (ô vuông có mũi tên lên) ở thanh dưới.', 'Chọn "Thêm vào MH chính" rồi bấm "Thêm".']
+    : touch ? ['Mở game bằng Chrome.', 'Bấm nút "Cài lên máy" ở màn hình đầu game (hoặc ⋮ › "Cài đặt ứng dụng").']
+    : ['Mở game bằng Chrome hoặc Edge.', 'Bấm nút "Cài lên máy" ở màn hình đầu game, hoặc biểu tượng cài đặt ở cuối thanh địa chỉ.'];
+  document.getElementById('howl').innerHTML = s.map(t => `<li>${esc(t)}</li>`).join('');
+  document.getElementById('how').hidden = false;
+}
+document.getElementById('howx').onclick = () => { document.getElementById('how').hidden = true; };
+document.getElementById('how').onclick = e => { if (e.target.id === 'how') e.currentTarget.hidden = true; };
+fetch('games.json', { cache: 'no-cache' }).then(r => r.json()).then(render).catch(() => { document.getElementById('app').innerHTML = '<p>Không tải được danh sách game. Kiểm tra mạng rồi tải lại trang.</p>'; });
+/* bản cũ từng cài service worker ở gốc trang: gỡ đi để trang kho game luôn mới */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (new URL(r.scope).pathname === '/') r.unregister(); })).catch(() => { });
+</script>
+</body>
+</html>

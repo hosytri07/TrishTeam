@@ -1,0 +1,38 @@
+[
+  {
+    "id": "dai-viet-su-ky",
+    "name": "Đại Việt Sử Ký",
+    "genre": "Nhập vai lịch sử",
+    "desc": "Hành trình qua sử Việt: chọn một trong năm môn phái theo ngũ hành, luyện võ, săn boss, đánh các sử trận giữ nước, khám phá 7 vùng đất mới từ Mê Linh tới Cà Mau, rồi bước vào Phần 2 · Long Mạch Phá Toái.",
+    "url": "dai-viet-su-ky/",
+    "icon": "dai-viet-su-ky/icon-512.png",
+    "cover": "dai-viet-su-ky/cover.jpg",
+    "status": "live",
+    "tags": ["Chơi online", "Tài khoản S-RETC", "Máy tính & điện thoại"],
+    "accent": "#d9a441"
+  },
+  {
+    "id": "nha-hang",
+    "name": "Nhà Hàng Vui Vẻ",
+    "genre": "Kinh doanh · quản lý quán",
+    "desc": "Mở quán ăn Việt kiểu ngày xưa: nấu phở, bánh mì, chè, bưng ra quầy đón khách, sắm bàn ghế trang trí, thuê bồi bàn. Mở thêm phố buôn với tạp hóa, trà sữa, tiệm hoa, tiệm bánh, thời trang, điện thoại, nhà sách. Ghé quán bạn bè thả tim nhận quà.",
+    "url": "nha-hang/",
+    "icon": "nha-hang/icon-512.png",
+    "cover": "nha-hang/cover.jpg",
+    "status": "live",
+    "tags": ["Bán cả khi tắt máy", "Ghé thăm bạn bè", "Tài khoản S-RETC"],
+    "accent": "#e8532a"
+  },
+  {
+    "id": "noi-hinh",
+    "name": "Nối Hình Tuổi Thơ",
+    "genre": "Giải đố · nối cặp",
+    "desc": "Trò nối hình quen thuộc ngày nào, nay với bốn bộ hình mới: trái cây miệt vườn, quán ngon đầu ngõ, mười hai con giáp, đồ chơi ngày xưa. Nối không quá ba đoạn thẳng, màn sau ô trượt dồn đủ hướng.",
+    "url": "noi-hinh/",
+    "icon": "noi-hinh/icon-512.png",
+    "cover": "noi-hinh/cover.jpg",
+    "status": "live",
+    "tags": ["Chơi nhanh", "Bảng xếp hạng", "Tài khoản S-RETC"],
+    "accent": "#2fb38a"
+  }
+]

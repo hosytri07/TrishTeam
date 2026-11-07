@@ -9,6 +9,37 @@
 
 ---
 
+## 🎮 PHIÊN 2026-11-07 — 3 game: Đại Việt Sử Ký · Nhà Hàng Vui Vẻ · Nối Hình Tuổi Thơ
+
+**Việc cần làm của Trí:** chạy `game-portal\DEPLOY-GAME.bat` (không cần deploy rule Firestore, không cần build lại app máy tính).
+
+- **Đổi tên** Huyết Khúc Võ Lâm → **Đại Việt Sử Ký**, thư mục mới `web/dai-viet-su-ky/`, logo trống đồng + dấu "史". `web/huyet-khuc-vo-lam/` chỉ còn trang chuyển hướng + `sw.js` tự gỡ (link cũ, app đã cài vẫn vào được). Nhân vật giữ nguyên (khóa lưu `giang-ho-kiem-khach-v1`, `hk_users/{uid}/saves/*` không đổi).
+- **Đại Việt Sử Ký (phase 8):** xem đồ dạng cửa sổ nổi; bảng (panel) toàn màn hình trên điện thoại, mở 2 bảng thì chia đôi; nút "🎒 Hành trang" trong bảng trái; khung nhiệm vụ thu gọn được, việc Tân thủ/Lão Bờm có nút "Làm"/"Đi" tự chạy tới; 7 bãi phụ mới (Đồng Cỏ Mê Linh, Rừng Cúc Phương, Hang Sơn Đoòng, Vịnh Hạ Long, Cao Nguyên Lang Biang, Đèo Hải Vân, Rừng Đước Cà Mau) đi bằng đò/xa phu; kinh nghiệm lên cấp ×2 từ cấp 28; Đá cấp 6 (Thần Thạch) + nút "⬆ Nâng đá" trong hành trang; đồ đệ chạy việc (mang đồ về bán / cất rương Thủ Kho, tự sai khi đầy túi). Mã nguồn: phần `p13a.js` + `patch15.py` (scratchpad Cowork), file web ở `web/dai-viet-su-ky/index.html`.
+- **Game mới `web/nha-hang/` — Nhà Hàng Vui Vẻ:** quán ăn isometric (bếp, quầy, bàn ghế, trang trí, sàn/tường, mở rộng 8→14 ô), 14 món Việt nấu theo giờ thật (món chín để lâu sẽ hỏng), khách + bồi bàn + phụ bếp, danh tiếng ⭐, độ đẹp → tiền boa; **Phố buôn** 7 tiệm (tạp hóa, trà sữa, hoa, bánh, thời trang, điện thoại, nhà sách) mỗi tiệm 5–6 mặt hàng, bán cả khi tắt máy, thu tiền két; nhiệm vụ ngày, điểm danh; **Ghé thăm** quán người khác + thả tim.
+- **Game mới `web/noi-hinh/` — Nối Hình Tuổi Thơ:** kiểu Pikachu, 4 bộ hình (trái cây, món ngon, 12 con giáp, đồ chơi xưa), nối ≤3 đoạn, màn sau ô trượt 6 kiểu, gợi ý/đảo bàn, liên hoàn, sao, bảng xếp hạng. Điện thoại dọc tự xoay bàn.
+- **Module chung `web/shared/tt.js`:** đăng nhập S-RETC (Google/email), lưu game (`hk_users/{uid}/saves/{game}-main`), bảng xếp hạng/hồ sơ công khai (`hk_rooms/{game}-{bảng}/p/{uid}`), hộp thư (`hk_rooms/{game}-in-{uid}/ev`). Chỉ dùng collection `hk_*` đã có rule → KHÔNG cần sửa/deploy rules. Giới hạn đã biết: rule `hk_rooms/p` chỉ kiểm `by == uid` nên về lý thuyết người khác ghi đè được tài liệu bảng xếp hạng (chấp nhận được cho game nhỏ; muốn chặt thì thêm rule `resource.data.by == request.auth.uid` cho update).
+
+---
+
+## 🎮 PHIÊN 2026-11-06/07 — Kho game game.trishteam.io.vn (dự án Vercel RIÊNG)
+
+**Cấu trúc (07-11):** `game-portal/web/` = kho game trên mạng, `game-portal/desktop/` = app máy tính Tauri "TrishTEAM Game" (kiểu A: cửa sổ mở thẳng game.trishteam.io.vn, sửa game KHÔNG cần build lại app; build bằng `game-portal/BUILD-DESKTOP.bat`, cần Rust + Node; không có tự cập nhật). Hệ sinh thái game là RIÊNG, không nằm trong sretc-monorepo.
+
+**Kho game web:** thư mục `game-portal/web/`, deploy thành dự án Vercel riêng (tên dự án vẫn là `huyet-khuc-vo-lam`, đã gắn tên miền `game.trishteam.io.vn`; CNAME `game` ở TENTEN).
+- `index.html` + `games.json`: trang chọn game. Thêm game = thêm 1 mục vào `games.json` + 1 thư mục con (xem `game-portal/README.md`).
+- `huyet-khuc-vo-lam/`: game Huyết Khúc Võ Lâm (1 file `index.html`, `manifest.json` + `sw.js` để cài lên máy, `cover.jpg` ảnh bìa). Địa chỉ: `game.trishteam.io.vn/huyet-khuc-vo-lam/`.
+- `DEPLOY-GAME.bat`: chép sang `%USERPROFILE%\trishteam-game` (ngoài git, giữ liên kết Vercel cũ từ `%USERPROFILE%\huyet-khuc-vo-lam`) rồi `vercel deploy --prod`.
+- trishteam.io.vn (gốc) là website **S-RETC** (Coming soon 2027) — KHÔNG đụng. `website/next.config.mjs` của trishnexus đã trả lại như cũ; `website/public/game/` là thư mục rỗng còn sót (git bỏ qua).
+
+**Tài khoản:** Firebase `trishteam-17c2d` (S-RETC). Dữ liệu game ở `hk_*` (rules trong `SRETC-Project/sretc-monorepo/firestore.rules`, bản cũ ở `SRETC-Project/_backup/`). Authorized domains đã có `game.trishteam.io.vn`, `huyet-khuc-vo-lam.vercel.app`.
+- ⚠ KHÔNG deploy rules từ `trishnexus-monorepo/firestore.rules` hay `scripts\DEPLOY-RULES.bat` (bản cũ).
+- Vercel CLI trên máy KHÔNG nhận `vercel domains add <tên miền> <dự án>` → gắn tên miền trên web Vercel (Settings › Domains).
+
+**Nội dung game Phase 7:** Phần 2 Long Mạch Phá Toái (chương 11–15), Hồn Tướng (phím V), Thức tỉnh (phím 5), Bạch Đằng 3 giai đoạn, Mở Cõi, Bang hội, Trạng Quỳnh/Trạng Lường, Sử ký, menu ☰ cho điện thoại nằm ngang, nút "Cài lên máy" + "Kho game".
+
+
+---
+
 ## ✅ PHIÊN 2026-05-30 (máy nhà) — PUBLISH v1.0.0 + fix build pipeline
 
 **Đã hoàn thành:**

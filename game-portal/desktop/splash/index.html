@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrishTEAM Game</title>
+<style>
+html,body{margin:0;height:100%;background:#120d09;color:#efe3c8;font:500 15px/1.5 "Segoe UI",system-ui,sans-serif}
+body{display:grid;place-items:center;background:radial-gradient(900px 500px at 70% -10%,rgba(168,38,28,.3),transparent 60%),#120d09}
+.box{text-align:center;display:grid;gap:14px;justify-items:center;padding:24px}
+img{width:112px;height:112px;border-radius:24px;border:1px solid #4a3520;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+h1{margin:0;font:700 30px Georgia,serif;color:#f3d38a}
+#st{color:#b7a684;min-height:22px}
+.dot{display:inline-block;width:7px;height:7px;margin:0 3px;border-radius:50%;background:#d9a441;animation:b 1s infinite ease-in-out}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+button{font:600 15px "Segoe UI",system-ui,sans-serif;padding:10px 22px;border-radius:10px;border:1px solid #d9a441;background:linear-gradient(180deg,#c0392b,#7a1c16);color:#fff3dc;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon.png" alt="">
+  <h1>TrishTEAM Game</h1>
+  <div id="load"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <div id="st">Đang kết nối tới kho game…</div>
+  <button type="button" id="retry" hidden>Thử lại</button>
+</div>
+<script>
+const HOME = 'https://game.trishteam.io.vn/';
+const st = document.getElementById('st'), load = document.getElementById('load'), retry = document.getElementById('retry');
+function go() {
+  st.textContent = 'Đang kết nối tới kho game…'; load.hidden = false; retry.hidden = true;
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
+  fetch(HOME + 'games.json?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: c.signal })
+    .then(() => { clearTimeout(t); location.replace(HOME); })
+    .catch(() => { clearTimeout(t); load.hidden = true; retry.hidden = false; st.textContent = 'Không kết nối được tới game.trishteam.io.vn. Kiểm tra mạng rồi bấm Thử lại.'; });
+}
+retry.onclick = go;
+addEventListener('online', go);
+go();
+</script>
+</body>
+</html>
